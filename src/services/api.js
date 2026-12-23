@@ -1,0 +1,26 @@
+import axios from 'axios'
+
+const api = axios.create({
+  baseURL: 'https://artistas.pythonanywhere.com/api/',
+  timeout: 10000,
+})
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status
+    let mensaje = 'Ocurrió un error inesperado.'
+
+    if (status === 400) mensaje = 'Revisa los datos del formulario.'
+    else if (status === 404) mensaje = 'No encontramos lo que buscas.'
+    else if (status >= 500) mensaje = 'El servidor no está disponible. Intenta más tarde.'
+    else if (error.code === 'ECONNABORTED') mensaje = 'La petición demoró demasiado.'
+    else if (!error.response) mensaje = 'No hay conexión con el servidor.'
+
+    error.mensajeUsuario = mensaje
+    error.campos = status === 400 ? error.response.data : {}
+    return Promise.reject(error)
+  },
+)
+
+export default api
