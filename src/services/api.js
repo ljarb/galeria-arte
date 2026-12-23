@@ -23,4 +23,6 @@ api.interceptors.response.use(
   },
 )
 
+export const getObras = () => api.get("obras/");
+
 export default api
