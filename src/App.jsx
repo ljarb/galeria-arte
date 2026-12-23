@@ -1,5 +1,14 @@
+import Galeria from "./pages/Galeria";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 function App() {
-  return <h1>Galería de arte</h1>
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Galeria />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
