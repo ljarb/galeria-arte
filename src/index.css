@@ -12,7 +12,8 @@ body {
   padding: 40px 20px;
 }
 
-h1, #titulo {
+h1,
+#titulo {
   font-size: 28px;
   font-weight: normal;
   text-transform: uppercase;
@@ -144,4 +145,19 @@ p {
 .comentario p {
   margin: 4px 0 0;
   overflow-wrap: anywhere;
+}
+
+.lista-artistas {
+  list-style: none;
+  padding: 0;
+  margin: 30px auto;
+  max-width: 400px;
+}
+
+.artista-card {
+  padding: 12px 0;
+  border-bottom: 1px solid #d4cfc5;
+  color: #000000;
+  font-size: 16px;
+  text-align: center;
 }
