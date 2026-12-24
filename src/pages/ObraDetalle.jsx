@@ -27,6 +27,14 @@ function ObraDetalle() {
       <p>{obra.descripcion || "Sin descripción"}</p>
       <p>Artista: {obra.artista?.nombre ?? "Artista desconocido"}</p>
       <p>Categoría: {obra.categoria?.nombre ?? "Sin categoría"}</p>
+      <h2>Comentarios</h2>
+      {obra.comentarios.length === 0 && <p>Todavía no hay comentarios.</p>}
+      {obra.comentarios.map((comentario) => (
+        <div key={comentario.id} className="comentario">
+          <strong>{comentario.autor}</strong>
+          <p>{comentario.texto}</p>
+        </div>
+      ))}
     </article>
   );
 }
