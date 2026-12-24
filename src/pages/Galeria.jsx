@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ObraCard from "../components/ObraCard";
 import { getArtistas, getCategorias, getObras } from "../services/api";
+import ObraForm from "../components/ObraForm";
 
 function Galeria() {
   const [obras, setObras] = useState([]);
@@ -30,6 +31,7 @@ function Galeria() {
   return (
     <>
       <h1>Galería de obras</h1>
+      <ObraForm artistas={artistas} categorias={categorias} />
       <div className="filtros">
         <select
           aria-label="Filtrar por artista"

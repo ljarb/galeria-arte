@@ -211,3 +211,34 @@ p {
     height: 200px;
   }
 }
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 500px;
+  margin: 24px auto;
+  padding: 0 20px;
+  text-align: left;
+}
+
+.formulario h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d4c9b8;
+  font: inherit;
+}
