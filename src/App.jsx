@@ -1,4 +1,5 @@
 import Galeria from "./pages/Galeria";
+import Artistas from './pages/Artistas';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -6,6 +7,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Galeria />} />
+        <Route path="/artistas" element={<Artistas />} />
       </Routes>
     </BrowserRouter>
   );
