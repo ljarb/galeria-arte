@@ -38,3 +38,29 @@ p {
   line-height: 1.6;
   margin-bottom: 16px;
 }
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #5c5c5c;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  padding-bottom: 4px;
+}
+
+.navbar a:hover {
+  color: #1c1c1c;
+}
+
+.navbar a.active {
+  color: #000000;
+  font-weight: bold;
+  border-bottom: 2px solid #000000;
+}
