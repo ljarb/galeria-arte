@@ -1,14 +1,16 @@
 import Galeria from "./pages/Galeria";
-import Artistas from './pages/Artistas';
+import Artistas from "./pages/Artistas";
 import Navbar from "./components/Navbar";
 import NoEncontrada from "./pages/NoEncontrada";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ObraDetalle from "./pages/ObraDetalle";
 
 function App() {
   return (
     <BrowserRouter>
-    <Navbar />
+      <Navbar />
       <Routes>
+        <Route path="/obras/:id" element={<ObraDetalle />} />
         <Route path="/" element={<Galeria />} />
         <Route path="/artistas" element={<Artistas />} />
         <Route path="*" element={<NoEncontrada />} />
