@@ -1,28 +1,75 @@
 import { useEffect, useState } from "react";
-import { getObras } from "../services/api";
 import ObraCard from "../components/ObraCard";
+import { getArtistas, getCategorias, getObras } from "../services/api";
 
 function Galeria() {
   const [obras, setObras] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [artistas, setArtistas] = useState([]);
+  const [artista, setArtista] = useState("");
+  const [categorias, setCategorias] = useState([]);
+  const [categoria, setCategoria] = useState("");
 
   useEffect(() => {
-    getObras()
+    getObras({ artista, categoria })
       .then((res) => setObras(res.data))
       .catch((e) => setError(e.mensajeUsuario))
       .finally(() => setCargando(false));
+  }, [artista, categoria]);
+
+  useEffect(() => {
+    getArtistas()
+      .then((res) => setArtistas(res.data))
+      .catch(() => setArtistas([]));
+    getCategorias()
+      .then((res) => setCategorias(res.data))
+      .catch(() => setCategorias([]));
   }, []);
 
   return (
     <>
       <h1>Galería de obras</h1>
+      <div className="filtros">
+        <select
+          aria-label="Filtrar por artista"
+          value={artista}
+          onChange={(e) => {
+            setArtista(e.target.value);
+            setCargando(true);
+            setError("");
+          }}
+        >
+          <option value="">Todos los artistas</option>
+          {artistas.map((a) => (
+            <option key={a.id} value={a.id}>
+              {a.nombre}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Filtrar por categoría"
+          value={categoria}
+          onChange={(e) => {
+            setCategoria(e.target.value);
+            setCargando(true);
+            setError("");
+          }}
+        >
+          <option value="">Todas las categorías</option>
+          {categorias.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nombre}
+            </option>
+          ))}
+        </select>
+      </div>
       {cargando && <p>Cargando obras…</p>}
       {error && <p>{error}</p>}
       {!cargando && !error && obras.length === 0 && (
         <p>No hay obras para mostrar.</p>
       )}
-      <div className="grilla" >
+      <div className="grilla">
         {obras.map((obra) => (
           <ObraCard key={obra.id} obra={obra} />
         ))}
