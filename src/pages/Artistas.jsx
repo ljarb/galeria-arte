@@ -41,15 +41,24 @@ function Artistas() {
     <div>
       <h1>Artistas</h1>
       {artistas.length === 0 ? (
-        <p>No hay artistas para mostrar.</p>
+        <p>No hay artistas para mostrar</p>
       ) : (
-        <ul className="lista-artistas">
+        <div className="grilla">
           {artistas.map((artista) => (
-            <li key={artista.id} className="artista-card">
-              {artista.nombre}
-            </li>
+            <div key={artista.id} className="tarjeta">
+              {artista.imagen ? (
+                <img
+                  src={artista.imagen}
+                  alt={artista.nombre}
+                  className="tarjeta-imagen"
+                />
+              ) : (
+                <div className="sin-imagen">Sin imagen</div>
+              )}
+              <h3>{artista.nombre}</h3>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
