@@ -83,3 +83,21 @@ p {
   color: red;
   font-weight: bold;
 }
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #d4c9b8;
+  padding: 16px;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
