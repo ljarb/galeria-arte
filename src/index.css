@@ -101,3 +101,16 @@ p {
   height: 220px;
   object-fit: cover;
 }
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filtros select {
+  max-width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+}
