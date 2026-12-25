@@ -72,6 +72,7 @@ p {
   padding: 10px 24px;
   border: 1px solid #000000;
   color: #000000;
+  background-color: #ffffff;
   text-decoration: none;
   letter-spacing: 1px;
 }
@@ -259,7 +260,9 @@ p {
   color: #1c1c1c;
   text-decoration: none;
   font-size: 15px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .btn-volver:hover {
