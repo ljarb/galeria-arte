@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getArtista } from "../services/api";
+import { getArtista, getObras } from "../services/api";
 
 function ArtistaDetalle() {
   const { id } = useParams();
   const [artista, setArtista] = useState(null);
+  const [obras, setObras] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [noExiste, setNoExiste] = useState(false);
   const [error, setError] = useState(null);
@@ -18,10 +19,14 @@ function ArtistaDetalle() {
       .then((datos) => {
         if (!datos.data) {
           setNoExiste(true);
-        } else {
-          setArtista(datos.data);
+          setCargando(false);
+          return;
         }
-        setCargando(false);
+        setArtista(datos.data);
+        return getObras({ artista: id }).then((resObras) => {
+          setObras(resObras.data);
+          setCargando(false);
+        });
       })
       .catch((error) => {
         if (error.response?.status === 404) {
@@ -86,13 +91,42 @@ function ArtistaDetalle() {
 
         <div className="detalle-info">
           <h1>{artista.nombre}</h1>
-          {artista.nacionalidad && (
-            <p>
-              <strong>Nacionalidad:</strong> {artista.nacionalidad}
-            </p>
-          )}
-          {artista.biografia && <p>{artista.biografia}</p>}
+          <p>
+            <strong>Biografía: </strong>
+            {artista.biografia || "Sin biografía registrada"}
+          </p>
+          <p>
+            <strong>Contacto:</strong>{" "}
+            {artista.contacto || "Sin contacto registrado"}
+          </p>
         </div>
+        <section className="obras-artista">
+          <h2>Obras de {artista.nombre}</h2>
+          {obras.length === 0 ? (
+            <p>Este artista aún no tiene obras registradas</p>
+          ) : (
+            <div className="grilla">
+              {obras.map((obra) => (
+                <Link
+                  to={`/obras/${obra.id}`}
+                  key={obra.id}
+                  className="tarjeta"
+                >
+                  {obra.imagen ? (
+                    <img
+                      src={obra.imagen}
+                      alt={obra.titulo}
+                      className="tarjeta-imagen"
+                    />
+                  ) : (
+                    <div className="sin-imagen">Sin imagen</div>
+                  )}
+                  <h3>{obra.titulo}</h3>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

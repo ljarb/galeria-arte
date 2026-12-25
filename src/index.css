@@ -2,7 +2,7 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   margin: 0;
   background-color: #f7f5f0;
-  color: #2c2c2c;
+  color: #000000;
   text-align: center;
 }
 
@@ -17,11 +17,11 @@ h1,
   font-size: 28px;
   font-weight: normal;
   text-transform: uppercase;
-  color: #1c1c1c;
+  color: #000000;
   background-color: #ffffff;
   margin: 0 0 28px;
   padding: 12px 28px;
-  border: 1px solid #1c1c1c;
+  border: 1px solid #000000;
   outline: 3px solid #f7f5f0;
   box-shadow: 0 0 0 4px #d4c9b8;
   display: inline-block;
@@ -30,7 +30,7 @@ h1,
 h2 {
   font-size: 22px;
   font-weight: normal;
-  color: #2c2c2c;
+  color: #000000;
   margin: 24px 0 12px;
 }
 
@@ -57,7 +57,7 @@ p {
 }
 
 .navbar a:hover {
-  color: #1c1c1c;
+  color: #000000;
 }
 
 .navbar a.active {
@@ -70,14 +70,14 @@ p {
   display: inline-block;
   margin-top: 16px;
   padding: 10px 24px;
-  border: 1px solid #1c1c1c;
-  color: #1c1c1c;
+  border: 1px solid #000000;
+  color: #000000;
   text-decoration: none;
   letter-spacing: 1px;
 }
 
 .btn-volver:hover {
-  background-color: #1c1c1c;
+  background-color: #000000;
   color: #faf9f6;
 }
 
@@ -101,6 +101,7 @@ p {
   text-align: center;
   overflow: hidden;
   padding: 16px;
+  text-decoration-color: #5c5c5c;
 }
 
 .tarjeta img {
@@ -140,7 +141,7 @@ p {
 
 .tarjeta:hover {
   transform: translateY(-3px);
-  border-color: #1c1c1c;
+  border-color: #000000;
 }
 
 .comentario {
@@ -194,7 +195,7 @@ p {
   margin: 14px 12px;
   font-size: 18px;
   font-weight: normal;
-  color: #1c1c1c;
+  color: #000000;
 }
 
 /** PARA QUE SE VEA BIEN EN TELEFONO */
@@ -254,7 +255,7 @@ p {
   display: inline-block;
   margin-bottom: 30px;
   padding: 8px 18px;
-  border: 1px solid #1c1c1c;
+  border: 1px solid #000000;
   color: #1c1c1c;
   text-decoration: none;
   font-size: 15px;
@@ -262,7 +263,7 @@ p {
 }
 
 .btn-volver:hover {
-  background-color: #1c1c1c;
+  background-color: #000000;
   color: #ffffff;
 }
 
@@ -301,4 +302,16 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.obras-artista {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid #d4cfc5;
+}
+
+.obras-artista h2 {
+  margin-bottom: 24px;
+  font-weight: normal;
+  color: #000000;
 }
