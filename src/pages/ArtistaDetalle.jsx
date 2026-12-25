@@ -11,10 +11,6 @@ function ArtistaDetalle() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    setCargando(true);
-    setNoExiste(false);
-    setError(null);
-
     getArtista(id)
       .then((datos) => {
         if (!datos.data) {
@@ -32,8 +28,7 @@ function ArtistaDetalle() {
         if (error.response?.status === 404) {
           setNoExiste(true);
         } else {
-          console.error(err);
-          setError("Error al cargar los datos del artista");
+          setError(error.mensajeUsuario);
         }
         setCargando(false);
       });
@@ -50,13 +45,10 @@ function ArtistaDetalle() {
   if (noExiste) {
     return (
       <div className="detalle-info">
-        <h1>{artista.nombre}</h1>
-        {artista.biografia && <p>{artista.biografia}</p>}
-        {artista.contacto && (
-          <p>
-            <strong>Contacto:</strong> {artista.contacto}
-          </p>
-        )}
+        <h1>Artista no encontrado</h1>
+        <Link to="/artistas" className="btn-volver">
+          Volver a Artistas
+        </Link>
       </div>
     );
   }
