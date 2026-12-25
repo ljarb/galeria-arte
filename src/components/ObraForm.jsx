@@ -1,19 +1,29 @@
 import { useState } from "react";
+import { crearObra } from "../services/api";
 
-function ObraForm({ artistas, categorias }) {
-  const [datos, setDatos] = useState({
-    titulo: "",
-    descripcion: "",
-    artista: "",
-    categoria: "",
-  });
+const vacia = { titulo: "", descripcion: "", artista: "", categoria: "" };
+
+function ObraForm({ artistas, categorias, alGuardar }) {
+  const [datos, setDatos] = useState(vacia);
+  const [mensaje, setMensaje] = useState("");
 
   const cambiar = (e) => {
     setDatos({ ...datos, [e.target.name]: e.target.value });
   };
 
+  const guardar = (e) => {
+    e.preventDefault();
+    crearObra(datos)
+      .then(() => {
+        setMensaje("Obra guardada.");
+        setDatos(vacia);
+        alGuardar();
+      })
+      .catch((error) => setMensaje(error.mensajeUsuario));
+  };
+
   return (
-    <form className="formulario">
+    <form className="formulario" onSubmit={guardar}>
       <h2>Nueva obra</h2>
       <label>
         Título
@@ -49,6 +59,8 @@ function ObraForm({ artistas, categorias }) {
           ))}
         </select>
       </label>
+      <button className="btn-volver">Guardar obra</button>
+      {mensaje && <p>{mensaje}</p>}
     </form>
   );
 }
