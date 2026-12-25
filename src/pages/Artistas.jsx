@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getArtistas } from "../services/api";
+import { Link } from "react-router-dom";
 
 function Artistas() {
   const [artistas, setArtistas] = useState([]);
@@ -45,7 +46,11 @@ function Artistas() {
       ) : (
         <div className="grilla">
           {artistas.map((artista) => (
-            <div key={artista.id} className="tarjeta">
+            <Link
+              to={`/artistas/${artista.id}`}
+              key={artista.id}
+              className="tarjeta"
+            >
               {artista.imagen ? (
                 <img
                   src={artista.imagen}
@@ -56,7 +61,7 @@ function Artistas() {
                 <div className="sin-imagen">Sin imagen</div>
               )}
               <h3>{artista.nombre}</h3>
-            </div>
+            </Link>
           ))}
         </div>
       )}
