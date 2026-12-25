@@ -6,6 +6,7 @@ const vacia = { titulo: "", descripcion: "", artista: "", categoria: "" };
 function ObraForm({ artistas, categorias, alGuardar }) {
   const [datos, setDatos] = useState(vacia);
   const [mensaje, setMensaje] = useState("");
+  const [errores, setErrores] = useState({});
 
   const cambiar = (e) => {
     setDatos({ ...datos, [e.target.name]: e.target.value });
@@ -13,13 +14,25 @@ function ObraForm({ artistas, categorias, alGuardar }) {
 
   const guardar = (e) => {
     e.preventDefault();
+    const faltan = {};
+    if (!datos.titulo.trim()) faltan.titulo = "Escribe un título.";
+    if (!datos.artista) faltan.artista = "Elige un artista.";
+    setErrores(faltan);
+
+    if (Object.keys(faltan).length > 0) {
+      setMensaje("Revisa los campos marcados.");
+      return;
+    }
     crearObra(datos)
       .then(() => {
         setMensaje("Obra guardada.");
         setDatos(vacia);
         alGuardar();
       })
-      .catch((error) => setMensaje(error.mensajeUsuario));
+      .catch((error) => {
+        setMensaje(error.mensajeUsuario);
+        setErrores(error.campos);
+      });
   };
 
   return (
@@ -28,6 +41,7 @@ function ObraForm({ artistas, categorias, alGuardar }) {
       <label>
         Título
         <input name="titulo" value={datos.titulo} onChange={cambiar} />
+        {errores.titulo && <span className="error">{errores.titulo}</span>}
       </label>
       <label>
         Descripción
@@ -36,6 +50,9 @@ function ObraForm({ artistas, categorias, alGuardar }) {
           value={datos.descripcion}
           onChange={cambiar}
         />
+        {errores.descripcion && (
+          <span className="error">{errores.descripcion}</span>
+        )}
       </label>
       <label>
         Artista
@@ -47,6 +64,7 @@ function ObraForm({ artistas, categorias, alGuardar }) {
             </option>
           ))}
         </select>
+        {errores.artista && <span className="error">{errores.artista}</span>}
       </label>
       <label>
         Categoría
@@ -58,6 +76,9 @@ function ObraForm({ artistas, categorias, alGuardar }) {
             </option>
           ))}
         </select>
+        {errores.categoria && (
+          <span className="error">{errores.categoria}</span>
+        )}
       </label>
       <button className="btn-volver">Guardar obra</button>
       {mensaje && <p>{mensaje}</p>}
