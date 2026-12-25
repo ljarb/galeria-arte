@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import NoEncontrada from "./pages/NoEncontrada";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ObraDetalle from "./pages/ObraDetalle";
+import ArtistaDetalle from "./pages/ArtistaDetalle";
 
 function App() {
   return (
@@ -14,6 +15,8 @@ function App() {
         <Route path="/" element={<Galeria />} />
         <Route path="/artistas" element={<Artistas />} />
         <Route path="*" element={<NoEncontrada />} />
+        <Route path="/artistas/:id" element={<ArtistaDetalle />} />
+        
       </Routes>
     </BrowserRouter>
   );

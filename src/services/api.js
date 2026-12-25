@@ -28,6 +28,7 @@ api.interceptors.response.use(
 export const getObras = (filtros) => api.get("obras/", { params: filtros });
 export const getObra = (id) => api.get(`obras/${id}/`);
 export const getArtistas = () => api.get("artistas/");
+export const getArtista = (id) => api.get(`artistas/${id}/`);
 export const getCategorias = () => api.get("categorias/");
 
 export default api;

@@ -242,3 +242,63 @@ p {
   border: 1px solid #d4c9b8;
   font: inherit;
 }
+
+.detalle-contenedor {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.btn-volver {
+  display: inline-block;
+  margin-bottom: 30px;
+  padding: 8px 18px;
+  border: 1px solid #1c1c1c;
+  color: #1c1c1c;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-volver:hover {
+  background-color: #1c1c1c;
+  color: #ffffff;
+}
+
+.detalle-artista {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.detalle-imagen {
+  width: 100%;
+  max-width: 340px;
+  height: 340px;
+  object-fit: cover;
+  border: 1px solid #d4cfc5;
+  display: block;
+}
+
+.detalle-info {
+  max-width: 500px;
+}
+
+.detalle-info h1 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.detalle-info p {
+  margin: 10px 0;
+  line-height: 1.6;
+  color: #1c1c1c;
+}
+
+.sin-imagen.detalle-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
