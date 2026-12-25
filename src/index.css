@@ -287,7 +287,13 @@ p {
 }
 
 .detalle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   max-width: 500px;
+  margin: 24px auto;
+  padding: 0 20px;
+  text-align: center;
 }
 
 .detalle-info h1 {
