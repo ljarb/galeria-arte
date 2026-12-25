@@ -30,5 +30,6 @@ export const getObra = (id) => api.get(`obras/${id}/`);
 export const getArtistas = () => api.get("artistas/");
 export const getArtista = (id) => api.get(`artistas/${id}/`);
 export const getCategorias = () => api.get("categorias/");
+export const crearArtista = (datos) => api.post("artistas/", datos);
 
 export default api;

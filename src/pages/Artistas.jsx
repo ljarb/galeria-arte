@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getArtistas } from "../services/api";
+import { getArtistas, crearArtista } from "../services/api";
 import { Link } from "react-router-dom";
 
 function Artistas() {
@@ -10,10 +10,31 @@ function Artistas() {
   const [nombre, setNombre] = useState("");
   const [biografia, setBiografia] = useState("");
   const [contacto, setContacto] = useState("");
+  const [imagen, setImagen] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log({ nombre, biografia, contacto });
+
+    const formData = new FormData();
+    formData.append("nombre", nombre);
+    formData.append("biografia", biografia);
+    formData.append("contacto", contacto);
+    if (imagen) {
+      formData.append("imagen", imagen);
+    }
+
+    crearArtista(formData)
+      .then((res) => {
+        setArtistas([...artistas, res.data]);
+        setNombre("");
+        setBiografia("");
+        setContacto("");
+        setImagen(null);
+        setMostrarForm(false);
+      })
+      .catch((error) => {
+        console.error("Error al crear artista:", error);
+      });
   };
 
   useEffect(() => {
@@ -91,6 +112,15 @@ function Artistas() {
                 value={contacto}
                 onChange={(e) => setContacto(e.target.value)}
                 placeholder="correo@ejemplo.cl"
+              />
+            </label>
+
+            <label>
+              Imagen (opcional)
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => setImagen(e.target.files[0])}
               />
             </label>
 
