@@ -16,7 +16,6 @@ function App() {
         <Route path="/artistas" element={<Artistas />} />
         <Route path="*" element={<NoEncontrada />} />
         <Route path="/artistas/:id" element={<ArtistaDetalle />} />
-        
       </Routes>
     </BrowserRouter>
   );
