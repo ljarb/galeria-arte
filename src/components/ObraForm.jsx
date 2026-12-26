@@ -7,6 +7,7 @@ function ObraForm({ artistas, categorias, alGuardar }) {
   const [datos, setDatos] = useState(vacia);
   const [mensaje, setMensaje] = useState("");
   const [errores, setErrores] = useState({});
+  const [imagen, setImagen] = useState(null);
 
   const cambiar = (e) => {
     setDatos({ ...datos, [e.target.name]: e.target.value });
@@ -23,10 +24,20 @@ function ObraForm({ artistas, categorias, alGuardar }) {
       setMensaje("Revisa los campos marcados.");
       return;
     }
-    crearObra(datos)
+
+    const formulario = new FormData();
+    formulario.append("titulo", datos.titulo);
+    formulario.append("descripcion", datos.descripcion);
+    formulario.append("artista", datos.artista);
+    formulario.append("categoria", datos.categoria);
+    if (imagen) formulario.append("imagen", imagen);
+
+    crearObra(formulario)
       .then(() => {
         setMensaje("Obra guardada.");
         setDatos(vacia);
+        setImagen(null);
+        e.target.reset();
         alGuardar();
       })
       .catch((error) => {
@@ -79,6 +90,15 @@ function ObraForm({ artistas, categorias, alGuardar }) {
         {errores.categoria && (
           <span className="error">{errores.categoria}</span>
         )}
+      </label>
+      <label>
+        Imagen (opcional)
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setImagen(e.target.files[0])}
+        />
+        {errores.imagen && <span className="error">{errores.imagen}</span>}
       </label>
       <button className="btn-volver">Guardar obra</button>
       {mensaje && <p>{mensaje}</p>}
