@@ -33,7 +33,7 @@ function Artistas() {
         setMostrarForm(false);
       })
       .catch((error) => {
-        console.error("Error al crear artista:", error);
+        setError(error.mensajeUsuario || "No se pudo guardar el artista");
       });
   };
 
@@ -45,7 +45,7 @@ function Artistas() {
       })
       .catch((error) => {
         console.error(error);
-        setError("Error al cargar los artistas");
+        setError(error.mensajeUsuario);
         setCargando(false);
       });
   }, []);
