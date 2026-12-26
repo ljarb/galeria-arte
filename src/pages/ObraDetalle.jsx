@@ -1,17 +1,30 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getObra } from "../services/api";
+import ObraForm from "../components/ObraForm";
+import { getArtistas, getCategorias, getObra } from "../services/api";
 
 function ObraDetalle() {
   const { id } = useParams();
   const [obra, setObra] = useState(null);
   const [error, setError] = useState("");
+  const [editando, setEditando] = useState(false);
+  const [artistas, setArtistas] = useState([]);
+  const [categorias, setCategorias] = useState([]);
 
   useEffect(() => {
     getObra(id)
       .then((res) => setObra(res.data))
       .catch((e) => setError(e.mensajeUsuario));
   }, [id]);
+  
+  useEffect(() => {
+    getArtistas()
+      .then((res) => setArtistas(res.data))
+      .catch(() => setArtistas([]));
+    getCategorias()
+      .then((res) => setCategorias(res.data))
+      .catch(() => setCategorias([]));
+  }, []);
 
   if (error) return <p>{error}</p>;
   if (!obra) return <p>Cargando obra…</p>;
@@ -27,6 +40,12 @@ function ObraDetalle() {
       <p>{obra.descripcion || "Sin descripción"}</p>
       <p>Artista: {obra.artista?.nombre ?? "Artista desconocido"}</p>
       <p>Categoría: {obra.categoria?.nombre ?? "Sin categoría"}</p>
+      <button className="btn-volver" onClick={() => setEditando(!editando)}>
+        {editando ? "Cancelar" : "Editar obra"}
+      </button>
+      {editando && (
+        <ObraForm obra={obra} artistas={artistas} categorias={categorias} />
+      )}
       <h2>Comentarios</h2>
       {obra.comentarios.length === 0 && <p>Todavía no hay comentarios.</p>}
       {obra.comentarios.map((comentario) => (

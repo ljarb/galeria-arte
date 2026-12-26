@@ -324,3 +324,7 @@ p {
   font-weight: normal;
   color: #000000;
 }
+.error {
+  color: #b00020;
+  font-size: 14px;
+}
