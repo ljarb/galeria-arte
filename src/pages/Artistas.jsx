@@ -45,13 +45,7 @@ function Artistas() {
         setMostrarForm(false);
       })
       .catch((error) => {
-        if (error.response?.status === 400) {
-          setErroresForm(error.response.data);
-        } else {
-          setErroresForm({
-            general: error.mensajeUsuario || "No se pudo guardar",
-          });
-        }
+        setError(error.mensajeUsuario || "No se pudo guardar el artista");
       });
   };
 
@@ -72,7 +66,7 @@ function Artistas() {
     return (
       <div>
         <h1>Artistas</h1>
-        <p>Cargando artistas...</p>
+        <p>Cargando artistas..</p>
       </div>
     );
   }
