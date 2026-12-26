@@ -11,17 +11,29 @@ function Artistas() {
   const [biografia, setBiografia] = useState("");
   const [contacto, setContacto] = useState("");
   const [imagen, setImagen] = useState(null);
+  const [erroresForm, setErroresForm] = useState({});
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const errores = {};
+
+    if (!nombre.trim()) errores.nombre = "El nombre es obligatorio";
+    if (contacto.trim() && !/\S+@\S+\.\S+/.test(contacto)) {
+      errores.contacto = "Correo inválido";
+    }
+
+    if (Object.keys(errores).length > 0) {
+      setErroresForm(errores);
+      return;
+    }
+
+    setErroresForm({});
 
     const formData = new FormData();
-    formData.append("nombre", nombre);
+    formData.append("nombre", nombre.trim());
     formData.append("biografia", biografia);
-    formData.append("contacto", contacto);
-    if (imagen) {
-      formData.append("imagen", imagen);
-    }
+    formData.append("contacto", contacto.trim());
+    if (imagen) formData.append("imagen", imagen);
 
     crearArtista(formData)
       .then((res) => {
@@ -33,7 +45,13 @@ function Artistas() {
         setMostrarForm(false);
       })
       .catch((error) => {
-        console.error("Error al crear artista:", error);
+        if (error.response?.status === 400) {
+          setErroresForm(error.response.data);
+        } else {
+          setErroresForm({
+            general: error.mensajeUsuario || "No se pudo guardar",
+          });
+        }
       });
   };
 
@@ -45,7 +63,7 @@ function Artistas() {
       })
       .catch((error) => {
         console.error(error);
-        setError("Error al cargar los artistas");
+        setError(error.mensajeUsuario);
         setCargando(false);
       });
   }, []);
@@ -81,7 +99,7 @@ function Artistas() {
         </button>
 
         {mostrarFormulario && (
-          <form onSubmit={handleSubmit} className="formulario">
+          <form onSubmit={handleSubmit} className="formulario" noValidate>
             <h2>Crear artista</h2>
 
             <label>
@@ -91,8 +109,10 @@ function Artistas() {
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
                 placeholder="Ej: Pablo Picasso"
-                required
               />
+              {erroresForm.nombre && (
+                <span className="error">{erroresForm.nombre}</span>
+              )}
             </label>
 
             <label>
@@ -103,6 +123,9 @@ function Artistas() {
                 onChange={(e) => setBiografia(e.target.value)}
                 placeholder="Descripción del artista"
               />
+              {erroresForm.biografia && (
+                <span className="error">{erroresForm.biografia}</span>
+              )}
             </label>
 
             <label>
@@ -113,6 +136,9 @@ function Artistas() {
                 onChange={(e) => setContacto(e.target.value)}
                 placeholder="correo@ejemplo.cl"
               />
+              {erroresForm.contacto && (
+                <span className="error">{erroresForm.contacto}</span>
+              )}
             </label>
 
             <label>
@@ -122,7 +148,14 @@ function Artistas() {
                 accept="image/*"
                 onChange={(e) => setImagen(e.target.files[0])}
               />
+              {erroresForm.imagen && (
+                <span className="error">{erroresForm.imagen}</span>
+              )}
             </label>
+
+            {erroresForm.general && (
+              <p className="error">{erroresForm.general}</p>
+            )}
 
             <button type="submit" className="btn-volver">
               Guardar artista
