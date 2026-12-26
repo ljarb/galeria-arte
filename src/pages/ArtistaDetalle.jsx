@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getArtista, getObras } from "../services/api";
+import { getArtista, getObras, editarArtista } from "../services/api";
 
 function ArtistaDetalle() {
   const { id } = useParams();
@@ -58,12 +58,24 @@ function ArtistaDetalle() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Datos listos para editar:", {
-      nombre,
-      biografia,
-      contacto,
-      imagen,
-    });
+
+    const formData = new FormData();
+    formData.append("nombre", nombre.trim());
+    formData.append("biografia", biografia);
+    formData.append("contacto", contacto.trim());
+    if (imagen) {
+      formData.append("imagen", imagen);
+    }
+
+    editarArtista(id, formData)
+      .then((res) => {
+        setArtista(res.data);
+        setImagen(null);
+        setEditando(false);
+      })
+      .catch((error) => {
+        setError(error.mensajeUsuario || "No se pudo actualizar el artista");
+      });
   };
 
   if (noExiste) {
