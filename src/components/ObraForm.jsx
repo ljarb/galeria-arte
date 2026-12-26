@@ -3,8 +3,17 @@ import { crearObra } from "../services/api";
 
 const vacia = { titulo: "", descripcion: "", artista: "", categoria: "" };
 
-function ObraForm({ artistas, categorias, alGuardar }) {
-  const [datos, setDatos] = useState(vacia);
+function ObraForm({ obra, artistas, categorias, alGuardar }) {
+  const [datos, setDatos] = useState(
+    obra
+      ? {
+          titulo: obra.titulo,
+          descripcion: obra.descripcion ?? "",
+          artista: obra.artista?.id ?? "",
+          categoria: obra.categoria?.id ?? "",
+        }
+      : vacia,
+  );
   const [mensaje, setMensaje] = useState("");
   const [errores, setErrores] = useState({});
   const [imagen, setImagen] = useState(null);
@@ -15,6 +24,7 @@ function ObraForm({ artistas, categorias, alGuardar }) {
 
   const guardar = (e) => {
     e.preventDefault();
+    if (obra) return;
     const faltan = {};
     if (!datos.titulo.trim()) faltan.titulo = "Escribe un título.";
     if (!datos.artista) faltan.artista = "Elige un artista.";
@@ -48,7 +58,7 @@ function ObraForm({ artistas, categorias, alGuardar }) {
 
   return (
     <form className="formulario" onSubmit={guardar}>
-      <h2>Nueva obra</h2>
+      <h2>{obra ? "Editar obra" : "Nueva obra"}</h2>
       <label>
         Título
         <input name="titulo" value={datos.titulo} onChange={cambiar} />
