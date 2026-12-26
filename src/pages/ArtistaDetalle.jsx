@@ -10,6 +10,12 @@ function ArtistaDetalle() {
   const [noExiste, setNoExiste] = useState(false);
   const [error, setError] = useState(null);
 
+  const [editando, setEditando] = useState(false);
+  const [nombre, setNombre] = useState("");
+  const [biografia, setBiografia] = useState("");
+  const [contacto, setContacto] = useState("");
+  const [imagen, setImagen] = useState(null);
+
   useEffect(() => {
     getArtista(id)
       .then((datos) => {
@@ -42,6 +48,24 @@ function ArtistaDetalle() {
     );
   }
 
+  const abrirEdicion = () => {
+    setNombre(artista.nombre || "");
+    setBiografia(artista.biografia || "");
+    setContacto(artista.contacto || "");
+    setImagen(null);
+    setEditando(true);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Datos listos para editar:", {
+      nombre,
+      biografia,
+      contacto,
+      imagen,
+    });
+  };
+
   if (noExiste) {
     return (
       <div className="detalle-info">
@@ -70,6 +94,60 @@ function ArtistaDetalle() {
         ← Volver a Artistas
       </Link>
 
+      <button
+        type="button"
+        className="btn-volver margen"
+        onClick={() => (editando ? setEditando(false) : abrirEdicion())}
+      >
+        {editando ? "Cancelar" : "Editar"}
+      </button>
+
+      {editando && (
+        <form onSubmit={handleSubmit} className="formulario" noValidate>
+          <h2>Editar artista</h2>
+
+          <label>
+            Nombre
+            <input
+              type="text"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+            />
+          </label>
+
+          <label>
+            Biografía
+            <textarea
+              rows="3"
+              value={biografia}
+              onChange={(e) => setBiografia(e.target.value)}
+            />
+          </label>
+
+          <label>
+            Contacto (correo)
+            <input
+              type="email"
+              value={contacto}
+              onChange={(e) => setContacto(e.target.value)}
+            />
+          </label>
+
+          <label>
+            Imagen (opcional)
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setImagen(e.target.files[0])}
+            />
+          </label>
+
+          <button type="submit" className="btn-volver">
+            Guardar cambios
+          </button>
+        </form>
+      )}
+
       <div className="detalle-artista">
         {artista.imagen ? (
           <img
@@ -88,7 +166,7 @@ function ArtistaDetalle() {
             {artista.biografia || "Sin biografía registrada"}
           </p>
           <p>
-            <strong>Contacto:</strong>{" "}
+            <strong>Contacto: </strong>
             {artista.contacto || "Sin contacto registrado"}
           </p>
         </div>

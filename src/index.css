@@ -75,6 +75,7 @@ p {
   background-color: #ffffff;
   text-decoration: none;
   letter-spacing: 1px;
+  cursor: pointer;
 }
 
 .btn-volver:hover {
@@ -327,4 +328,8 @@ p {
 .error {
   color: #b00020;
   font-size: 14px;
+}
+
+.margen {
+  margin: 10px;
 }
