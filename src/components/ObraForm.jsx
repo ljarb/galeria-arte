@@ -1,23 +1,68 @@
 import { useState } from "react";
+import { crearObra } from "../services/api";
 
-function ObraForm({ artistas, categorias }) {
-  const [datos, setDatos] = useState({
-    titulo: "",
-    descripcion: "",
-    artista: "",
-    categoria: "",
-  });
+const vacia = { titulo: "", descripcion: "", artista: "", categoria: "" };
+
+function ObraForm({ obra, artistas, categorias, alGuardar }) {
+  const [datos, setDatos] = useState(
+    obra
+      ? {
+          titulo: obra.titulo,
+          descripcion: obra.descripcion ?? "",
+          artista: obra.artista?.id ?? "",
+          categoria: obra.categoria?.id ?? "",
+        }
+      : vacia,
+  );
+  const [mensaje, setMensaje] = useState("");
+  const [errores, setErrores] = useState({});
+  const [imagen, setImagen] = useState(null);
 
   const cambiar = (e) => {
     setDatos({ ...datos, [e.target.name]: e.target.value });
   };
 
+  const guardar = (e) => {
+    e.preventDefault();
+    if (obra) return;
+    const faltan = {};
+    if (!datos.titulo.trim()) faltan.titulo = "Escribe un título.";
+    if (!datos.artista) faltan.artista = "Elige un artista.";
+    setErrores(faltan);
+
+    if (Object.keys(faltan).length > 0) {
+      setMensaje("Revisa los campos marcados.");
+      return;
+    }
+
+    const formulario = new FormData();
+    formulario.append("titulo", datos.titulo);
+    formulario.append("descripcion", datos.descripcion);
+    formulario.append("artista", datos.artista);
+    formulario.append("categoria", datos.categoria);
+    if (imagen) formulario.append("imagen", imagen);
+
+    crearObra(formulario)
+      .then(() => {
+        setMensaje("Obra guardada.");
+        setDatos(vacia);
+        setImagen(null);
+        e.target.reset();
+        alGuardar();
+      })
+      .catch((error) => {
+        setMensaje(error.mensajeUsuario);
+        setErrores(error.campos);
+      });
+  };
+
   return (
-    <form className="formulario">
-      <h2>Nueva obra</h2>
+    <form className="formulario" onSubmit={guardar}>
+      <h2>{obra ? "Editar obra" : "Nueva obra"}</h2>
       <label>
         Título
         <input name="titulo" value={datos.titulo} onChange={cambiar} />
+        {errores.titulo && <span className="error">{errores.titulo}</span>}
       </label>
       <label>
         Descripción
@@ -26,6 +71,9 @@ function ObraForm({ artistas, categorias }) {
           value={datos.descripcion}
           onChange={cambiar}
         />
+        {errores.descripcion && (
+          <span className="error">{errores.descripcion}</span>
+        )}
       </label>
       <label>
         Artista
@@ -37,6 +85,7 @@ function ObraForm({ artistas, categorias }) {
             </option>
           ))}
         </select>
+        {errores.artista && <span className="error">{errores.artista}</span>}
       </label>
       <label>
         Categoría
@@ -48,7 +97,21 @@ function ObraForm({ artistas, categorias }) {
             </option>
           ))}
         </select>
+        {errores.categoria && (
+          <span className="error">{errores.categoria}</span>
+        )}
       </label>
+      <label>
+        Imagen (opcional)
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setImagen(e.target.files[0])}
+        />
+        {errores.imagen && <span className="error">{errores.imagen}</span>}
+      </label>
+      <button className="btn-volver">Guardar obra</button>
+      {mensaje && <p>{mensaje}</p>}
     </form>
   );
 }

@@ -27,11 +27,20 @@ function Galeria() {
       .then((res) => setCategorias(res.data))
       .catch(() => setCategorias([]));
   }, []);
+  const recargar = () => {
+    getObras({ artista, categoria })
+      .then((res) => setObras(res.data))
+      .catch((e) => setError(e.mensajeUsuario));
+  };
 
   return (
     <>
       <h1>Galería de obras</h1>
-      <ObraForm artistas={artistas} categorias={categorias} />
+      <ObraForm
+        artistas={artistas}
+        categorias={categorias}
+        alGuardar={recargar}
+      />
       <div className="filtros">
         <select
           aria-label="Filtrar por artista"
