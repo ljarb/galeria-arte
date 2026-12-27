@@ -17,7 +17,7 @@ function CategoriaForm({ alGuardar }) {
 
     crearCategoria({ nombre })
       .then((res) => {
-        setMensaje("Categoría guardada.");
+        e.target.closest("details").open = false;
         setNombre("");
         alGuardar(res.data);
       })

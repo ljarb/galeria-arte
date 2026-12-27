@@ -46,11 +46,12 @@ function ObraForm({ obra, artistas, categorias, alGuardar }) {
       : crearObra(formulario);
     peticion
       .then(() => {
-        setMensaje("Obra guardada.");
+        setMensaje("");
         if (!obra) {
           setDatos(vacia);
           setImagen(null);
           e.target.reset();
+          e.target.closest("details").open = false;
         }
         alGuardar();
       })
