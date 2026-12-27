@@ -5,6 +5,7 @@ function Navbar() {
     <nav className="navbar">
       <NavLink to="/">Obras</NavLink>
       <NavLink to="/artistas">Artistas</NavLink>
+      <NavLink to="/exposiciones">Exposiciones</NavLink>
     </nav>
   );
 }

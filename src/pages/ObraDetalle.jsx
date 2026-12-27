@@ -18,7 +18,9 @@ function ObraDetalle() {
   const [editando, setEditando] = useState(false);
   const [artistas, setArtistas] = useState([]);
   const [categorias, setCategorias] = useState([]);
-  const [autor, setAutor] = useState("");
+  const [autor, setAutor] = useState(
+    () => localStorage.getItem("autorComentario") || "",
+  );
   const [texto, setTexto] = useState("");
   const [errorComentario, setErrorComentario] = useState(null);
 
@@ -71,12 +73,12 @@ function ObraDetalle() {
           ...prev,
           comentarios: [...prev.comentarios, res.data],
         }));
-        setAutor("");
+        localStorage.setItem("autorComentario", autor.trim());
         setTexto("");
       })
       .catch((error) => {
         setErrorComentario(
-          error.mensajeUsuario || "No se pudo guardar el comentario",
+          error.mensajeUsuario || "No se pudo guardar el comentario.",
         );
       });
   };
