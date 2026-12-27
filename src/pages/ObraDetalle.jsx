@@ -16,7 +16,7 @@ function ObraDetalle() {
       .then((res) => setObra(res.data))
       .catch((e) => setError(e.mensajeUsuario));
   }, [id]);
-  
+
   useEffect(() => {
     getArtistas()
       .then((res) => setArtistas(res.data))
@@ -25,6 +25,15 @@ function ObraDetalle() {
       .then((res) => setCategorias(res.data))
       .catch(() => setCategorias([]));
   }, []);
+  
+  const actualizar = () => {
+    getObra(id)
+      .then((res) => {
+        setObra(res.data);
+        setEditando(false);
+      })
+      .catch((e) => setError(e.mensajeUsuario));
+  };
 
   if (error) return <p>{error}</p>;
   if (!obra) return <p>Cargando obra…</p>;
@@ -44,7 +53,12 @@ function ObraDetalle() {
         {editando ? "Cancelar" : "Editar obra"}
       </button>
       {editando && (
-        <ObraForm obra={obra} artistas={artistas} categorias={categorias} />
+        <ObraForm
+          obra={obra}
+          artistas={artistas}
+          categorias={categorias}
+          alGuardar={actualizar}
+        />
       )}
       <h2>Comentarios</h2>
       {obra.comentarios.length === 0 && <p>Todavía no hay comentarios.</p>}
