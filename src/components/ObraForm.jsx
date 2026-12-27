@@ -17,6 +17,7 @@ function ObraForm({ obra, artistas, categorias, alGuardar }) {
   const [mensaje, setMensaje] = useState("");
   const [errores, setErrores] = useState({});
   const [imagen, setImagen] = useState(null);
+  const [guardando, setGuardando] = useState(false);
 
   const cambiar = (e) => {
     setDatos({ ...datos, [e.target.name]: e.target.value });
@@ -41,6 +42,7 @@ function ObraForm({ obra, artistas, categorias, alGuardar }) {
     formulario.append("categoria", datos.categoria);
     if (imagen) formulario.append("imagen", imagen);
 
+    setGuardando(true);
     const peticion = obra
       ? editarObra(obra.id, formulario)
       : crearObra(formulario);
@@ -58,7 +60,8 @@ function ObraForm({ obra, artistas, categorias, alGuardar }) {
       .catch((error) => {
         setMensaje(error.mensajeUsuario);
         setErrores(error.campos);
-      });
+      })
+      .finally(() => setGuardando(false));
   };
 
   return (
@@ -115,7 +118,9 @@ function ObraForm({ obra, artistas, categorias, alGuardar }) {
         />
         {errores.imagen && <span className="error">{errores.imagen}</span>}
       </label>
-      <button className="btn-volver">Guardar obra</button>
+      <button className="btn-volver" disabled={guardando}>
+        {guardando ? "Guardando…" : "Guardar obra"}
+      </button>
       {mensaje && <p>{mensaje}</p>}
     </form>
   );

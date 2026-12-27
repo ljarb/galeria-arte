@@ -5,6 +5,7 @@ function CategoriaForm({ alGuardar }) {
   const [nombre, setNombre] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [errores, setErrores] = useState({});
+  const [guardando, setGuardando] = useState(false);
 
   const guardar = (e) => {
     e.preventDefault();
@@ -15,6 +16,7 @@ function CategoriaForm({ alGuardar }) {
       return;
     }
 
+    setGuardando(true);
     crearCategoria({ nombre })
       .then((res) => {
         e.target.closest("details").open = false;
@@ -24,7 +26,8 @@ function CategoriaForm({ alGuardar }) {
       .catch((error) => {
         setMensaje(error.mensajeUsuario);
         setErrores(error.campos);
-      });
+      })
+      .finally(() => setGuardando(false));
   };
 
   return (
@@ -35,7 +38,9 @@ function CategoriaForm({ alGuardar }) {
         <input value={nombre} onChange={(e) => setNombre(e.target.value)} />
         {errores.nombre && <span className="error">{errores.nombre}</span>}
       </label>
-      <button className="btn-volver">Guardar categoría</button>
+      <button className="btn-volver" disabled={guardando}>
+        {guardando ? "Guardando…" : "Guardar categoría"}
+      </button>
       {mensaje && <p>{mensaje}</p>}
     </form>
   );
