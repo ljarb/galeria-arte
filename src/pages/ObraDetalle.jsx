@@ -6,6 +6,7 @@ import {
   getArtistas,
   getCategorias,
   getObra,
+  crearComentario,
 } from "../services/api";
 
 function ObraDetalle() {
@@ -18,6 +19,7 @@ function ObraDetalle() {
   const [categorias, setCategorias] = useState([]);
   const [autor, setAutor] = useState("");
   const [texto, setTexto] = useState("");
+  const [errorComentario, setErrorComentario] = useState(null);
 
   useEffect(() => {
     getObra(id)
@@ -55,7 +57,27 @@ function ObraDetalle() {
 
   const handleComentarioSubmit = (e) => {
     e.preventDefault();
-    console.log("Comentario listo para enviar:", { obra: id, autor, texto });
+    setErrorComentario(null);
+
+    if (!autor.trim() || !texto.trim()) {
+      setErrorComentario("Debes ingresar tu nombre y el comentario");
+      return;
+    }
+
+    crearComentario({ obra: id, autor: autor.trim(), texto: texto.trim() })
+      .then((res) => {
+        setObra((prev) => ({
+          ...prev,
+          comentarios: [...prev.comentarios, res.data],
+        }));
+        setAutor("");
+        setTexto("");
+      })
+      .catch((error) => {
+        setErrorComentario(
+          error.mensajeUsuario || "No se pudo guardar el comentario",
+        );
+      });
   };
 
   return (
@@ -84,7 +106,7 @@ function ObraDetalle() {
         />
       )}
       <h2>Comentarios</h2>
-      {obra.comentarios.length === 0 && <p>Todavía no hay comentarios.</p>}
+      {obra.comentarios.length === 0 && <p>Todavía no hay comentarios</p>}
       {obra.comentarios.map((comentario) => (
         <div key={comentario.id} className="comentario">
           <strong>{comentario.autor}</strong>
@@ -115,6 +137,7 @@ function ObraDetalle() {
           />
         </label>
 
+        {errorComentario && <p className="error">{errorComentario}</p>}
         <button type="submit" className="btn-volver">
           Publicar comentario
         </button>
