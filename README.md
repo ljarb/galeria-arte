@@ -1,16 +1,26 @@
-# React + Vite
+# Galería de arte
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación en React que consume la API de Artistas. Hecha por Jarbi Luna y Cristóbal Gómez.
 
-Currently, two official plugins are available:
+## Instalación y ejecución
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+git clone https://github.com/ljarb/galeria-arte.git
+cd galeria-arte
+npm install
+npm run dev
+```
 
-## React Compiler
+Después, abrir http://localhost:5173 en el navegador.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Uso de inteligencia artificial
 
-## Expanding the ESLint configuration
+Se usó Claude como apoyo en estas partes del proyecto:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Organización: reparto de tareas y organizacion de tales tareas .
+
+Código: explicaciones y fragmentos para la conexión con la API, los filtros y los formularios.
+
+Diseño: orden de las cajas en CSS, formularios en paneles, aviso al guardar y bloqueo del doble clic.
+
+Revisión: se ocupo la ia para validar posibles errores y validaciones dandole la instruccion de encontrar errores que no podiamos ver encontró una llamada repetida que creaba la obra dos veces y ayudó a probar las validacion.
