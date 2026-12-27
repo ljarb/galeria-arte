@@ -40,5 +40,6 @@ export const borrarArtista = (id) => api.delete(`/artistas/${id}/`);
 export const crearComentario = (data) => api.post("/comentarios/", data);
 export const borrarComentario = (id) => api.delete(`/comentarios/${id}/`);
 export const getExposiciones = () => api.get("/exposiciones/");
+export const crearExposicion = (datos) => api.post("/exposiciones/", datos);
 
 export default api;
