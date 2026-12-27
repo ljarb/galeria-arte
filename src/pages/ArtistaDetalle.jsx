@@ -20,6 +20,7 @@ function ArtistaDetalle() {
   const [biografia, setBiografia] = useState("");
   const [contacto, setContacto] = useState("");
   const [imagen, setImagen] = useState(null);
+  const [erroresForm, setErroresForm] = useState({});
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -59,11 +60,21 @@ function ArtistaDetalle() {
     setBiografia(artista.biografia || "");
     setContacto(artista.contacto || "");
     setImagen(null);
+    setErroresForm({});
     setEditando(true);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const errores = {};
+
+    if (!nombre.trim()) errores.nombre = "El nombre es obligatorio";
+    if (contacto.trim() && !/\S+@\S+\.\S+/.test(contacto)) {
+      errores.contacto = "Correo inválido";
+    }
+
+    setErroresForm(errores);
+    if (Object.keys(errores).length > 0) return;
 
     const formData = new FormData();
     formData.append("nombre", nombre.trim());
@@ -80,7 +91,8 @@ function ArtistaDetalle() {
         setEditando(false);
       })
       .catch((error) => {
-        setError(error.mensajeUsuario || "No se pudo actualizar el artista");
+        if (error.response?.status === 400) setErroresForm(error.campos);
+        else setError(error.mensajeUsuario);
       });
   };
 
@@ -157,6 +169,9 @@ function ArtistaDetalle() {
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
             />
+            {erroresForm.nombre && (
+              <span className="error">{erroresForm.nombre}</span>
+            )}
           </label>
 
           <label>
@@ -166,6 +181,9 @@ function ArtistaDetalle() {
               value={biografia}
               onChange={(e) => setBiografia(e.target.value)}
             />
+            {erroresForm.biografia && (
+              <span className="error">{erroresForm.biografia}</span>
+            )}
           </label>
 
           <label>
@@ -175,6 +193,9 @@ function ArtistaDetalle() {
               value={contacto}
               onChange={(e) => setContacto(e.target.value)}
             />
+            {erroresForm.contacto && (
+              <span className="error">{erroresForm.contacto}</span>
+            )}
           </label>
 
           <label>
@@ -184,6 +205,9 @@ function ArtistaDetalle() {
               accept="image/*"
               onChange={(e) => setImagen(e.target.files[0])}
             />
+            {erroresForm.imagen && (
+              <span className="error">{erroresForm.imagen}</span>
+            )}
           </label>
 
           <button type="submit" className="btn-volver">
