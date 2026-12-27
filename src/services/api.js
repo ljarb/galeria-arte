@@ -33,5 +33,6 @@ export const getArtista = (id) => api.get(`artistas/${id}/`);
 export const getCategorias = () => api.get("categorias/");
 export const crearArtista = (datos) => api.post("artistas/", datos);
 export const editarArtista = (id, data) => api.patch(`/artistas/${id}/`, data);
+export const borrarArtista = (id) => api.delete(`/artistas/${id}/`);
 
 export default api;
