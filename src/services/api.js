@@ -38,5 +38,6 @@ export const crearArtista = (datos) => api.post("artistas/", datos);
 export const editarArtista = (id, data) => api.patch(`/artistas/${id}/`, data);
 export const borrarArtista = (id) => api.delete(`/artistas/${id}/`);
 export const crearComentario = (data) => api.post("/comentarios/", data);
+export const borrarComentario = (id) => api.delete(`/comentarios/${id}/`);
 
 export default api;

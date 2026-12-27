@@ -7,6 +7,7 @@ import {
   getCategorias,
   getObra,
   crearComentario,
+  borrarComentario,
 } from "../services/api";
 
 function ObraDetalle() {
@@ -80,6 +81,24 @@ function ObraDetalle() {
       });
   };
 
+  const handleEliminarComentario = (comentarioId) => {
+    if (!window.confirm("¿Seguro que quieres eliminar este comentario?"))
+      return;
+
+    borrarComentario(comentarioId)
+      .then(() => {
+        setObra((prev) => ({
+          ...prev,
+          comentarios: prev.comentarios.filter((c) => c.id !== comentarioId),
+        }));
+      })
+      .catch((error) => {
+        setErrorComentario(
+          error.mensajeUsuario || "No se pudo eliminar el comentario",
+        );
+      });
+  };
+
   return (
     <article className="detalle">
       <h1>{obra.titulo}</h1>
@@ -111,6 +130,13 @@ function ObraDetalle() {
         <div key={comentario.id} className="comentario">
           <strong>{comentario.autor}</strong>
           <p>{comentario.texto}</p>
+          <button
+            type="button"
+            className="btn-volver"
+            onClick={() => handleEliminarComentario(comentario.id)}
+          >
+            Eliminar
+          </button>
         </div>
       ))}
 
