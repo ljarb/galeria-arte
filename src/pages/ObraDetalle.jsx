@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ObraForm from "../components/ObraForm";
-import { eliminarObra, getArtistas, getCategorias, getObra } from "../services/api";
+import {
+  eliminarObra,
+  getArtistas,
+  getCategorias,
+  getObra,
+} from "../services/api";
 
 function ObraDetalle() {
   const { id } = useParams();
@@ -11,6 +16,8 @@ function ObraDetalle() {
   const [editando, setEditando] = useState(false);
   const [artistas, setArtistas] = useState([]);
   const [categorias, setCategorias] = useState([]);
+  const [autor, setAutor] = useState("");
+  const [texto, setTexto] = useState("");
 
   useEffect(() => {
     getObra(id)
@@ -46,6 +53,11 @@ function ObraDetalle() {
   if (error) return <p>{error}</p>;
   if (!obra) return <p>Cargando obra…</p>;
 
+  const handleComentarioSubmit = (e) => {
+    e.preventDefault();
+    console.log("Comentario listo para enviar:", { obra: id, autor, texto });
+  };
+
   return (
     <article className="detalle">
       <h1>{obra.titulo}</h1>
@@ -79,6 +91,34 @@ function ObraDetalle() {
           <p>{comentario.texto}</p>
         </div>
       ))}
+
+      <form onSubmit={handleComentarioSubmit} className="formulario" noValidate>
+        <h3>Agregar comentario</h3>
+
+        <label>
+          Nombre (opcional)
+          <input
+            type="text"
+            value={autor}
+            onChange={(e) => setAutor(e.target.value)}
+            placeholder="Tu nombre"
+          />
+        </label>
+
+        <label>
+          Comentario
+          <textarea
+            rows="3"
+            value={texto}
+            onChange={(e) => setTexto(e.target.value)}
+            placeholder="Escribe tu comentario sobre esta obra..."
+          />
+        </label>
+
+        <button type="submit" className="btn-volver">
+          Publicar comentario
+        </button>
+      </form>
     </article>
   );
 }
