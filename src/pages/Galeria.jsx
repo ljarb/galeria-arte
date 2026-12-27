@@ -12,6 +12,7 @@ function Galeria() {
   const [artista, setArtista] = useState("");
   const [categorias, setCategorias] = useState([]);
   const [categoria, setCategoria] = useState("");
+  const [aviso, setAviso] = useState("");
 
   useEffect(() => {
     getObras({ artista, categoria })
@@ -28,7 +29,14 @@ function Galeria() {
       .then((res) => setCategorias(res.data))
       .catch(() => setCategorias([]));
   }, []);
+
+  const avisar = (texto) => {
+    setAviso(texto);
+    setTimeout(() => setAviso(""), 4000);
+  };
+
   const recargar = () => {
+    avisar("Obra guardada");
     getObras({ artista, categoria })
       .then((res) => setObras(res.data))
       .catch((e) => setError(e.mensajeUsuario));
@@ -37,14 +45,26 @@ function Galeria() {
   return (
     <>
       <h1>Galería de obras</h1>
-      <ObraForm
-        artistas={artistas}
-        categorias={categorias}
-        alGuardar={recargar}
-      />
-      <CategoriaForm
-        alGuardar={(nueva) => setCategorias([...categorias, nueva])}
-      />
+      <div className="paneles">
+        <details name="panel">
+          <summary className="btn-volver">+ Nueva obra</summary>
+          <ObraForm
+            artistas={artistas}
+            categorias={categorias}
+            alGuardar={recargar}
+          />
+        </details>
+        <details name="panel">
+          <summary className="btn-volver">+ Nueva categoría</summary>
+          <CategoriaForm
+            alGuardar={(nueva) => {
+              setCategorias([...categorias, nueva]);
+              avisar("Categoría guardada");
+            }}
+          />
+        </details>
+      </div>
+      {aviso && <p className="aviso">{aviso}</p>}
       <div className="filtros">
         <select
           aria-label="Filtrar por artista"
