@@ -13,6 +13,7 @@ function Exposiciones() {
   const [fechaFin, setFechaFin] = useState("");
   const [obrasSeleccionadas, setObrasSeleccionadas] = useState([]);
   const [errorForm, setErrorForm] = useState(null);
+  const [errores, setErrores] = useState({});
 
   useEffect(() => {
     getExposiciones()
@@ -42,6 +43,7 @@ function Exposiciones() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setErrorForm(null);
+    setErrores({});
 
     if (!titulo.trim()) {
       setErrorForm("El título es obligatorio");
@@ -70,7 +72,10 @@ function Exposiciones() {
 
     crearExposicion(nuevaExposicion)
       .then((res) => {
-        setExposiciones((prev) => [...prev, res.data]);
+        const obras = obrasDisponibles.filter((obra) =>
+          obrasSeleccionadas.includes(obra.id),
+        );
+        setExposiciones((prev) => [...prev, { ...res.data, obras }]);
         setTitulo("");
         setDescripcion("");
         setFechaInicio("");
@@ -81,6 +86,7 @@ function Exposiciones() {
         setErrorForm(
           error.mensajeUsuario || "No se pudo guardar la exposición",
         );
+        setErrores(error.campos);
       });
   };
 
@@ -102,6 +108,9 @@ function Exposiciones() {
             onChange={(e) => setTitulo(e.target.value)}
             placeholder="Nombre de la exposición"
           />
+          {errores.titulo && (
+            <span className="error">{errores.titulo}</span>
+          )}
         </label>
 
         <label>
@@ -112,6 +121,9 @@ function Exposiciones() {
             onChange={(e) => setDescripcion(e.target.value)}
             placeholder="Describe la exposición..."
           />
+          {errores.descripcion && (
+            <span className="error">{errores.descripcion}</span>
+          )}
         </label>
 
         <label>
@@ -121,6 +133,9 @@ function Exposiciones() {
             value={fechaInicio}
             onChange={(e) => setFechaInicio(e.target.value)}
           />
+          {errores.fecha_inicio && (
+            <span className="error">{errores.fecha_inicio}</span>
+          )}
         </label>
 
         <label>
@@ -130,6 +145,9 @@ function Exposiciones() {
             value={fechaFin}
             onChange={(e) => setFechaFin(e.target.value)}
           />
+          {errores.fecha_fin && (
+            <span className="error">{errores.fecha_fin}</span>
+          )}
         </label>
 
         <div>
@@ -161,6 +179,7 @@ function Exposiciones() {
               </label>
             ))
           )}
+          {errores.obras && <span className="error">{errores.obras}</span>}
         </div>
 
         {errorForm && <p className="error">{errorForm}</p>}
