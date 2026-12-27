@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { getArtista, getObras, editarArtista } from "../services/api";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import {
+  getArtista,
+  getObras,
+  editarArtista,
+  borrarArtista,
+} from "../services/api";
 
 function ArtistaDetalle() {
   const { id } = useParams();
@@ -15,6 +20,7 @@ function ArtistaDetalle() {
   const [biografia, setBiografia] = useState("");
   const [contacto, setContacto] = useState("");
   const [imagen, setImagen] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     getArtista(id)
@@ -78,6 +84,24 @@ function ArtistaDetalle() {
       });
   };
 
+  const handleEliminar = () => {
+    const cantidad = obras.length;
+    const mensaje =
+      cantidad > 0
+        ? `¿Seguro que quieres eliminar a "${artista.nombre}"? También se borrarán sus ${cantidad} obra(s).`
+        : `¿Seguro que quieres eliminar a "${artista.nombre}"?`;
+
+    if (!window.confirm(mensaje)) return;
+
+    borrarArtista(id)
+      .then(() => {
+        navigate("/artistas");
+      })
+      .catch((error) => {
+        setError(error.mensajeUsuario || "No se pudo eliminar el artista");
+      });
+  };
+
   if (noExiste) {
     return (
       <div className="detalle-info">
@@ -113,6 +137,14 @@ function ArtistaDetalle() {
       >
         {editando ? "Cancelar" : "Editar"}
       </button>
+
+      <button
+          type="button"
+          className="btn-volver"
+          onClick={handleEliminar}
+        >
+          Eliminar
+        </button>
 
       {editando && (
         <form onSubmit={handleSubmit} className="formulario" noValidate>
