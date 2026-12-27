@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import ObraForm from "../components/ObraForm";
-import { getArtistas, getCategorias, getObra } from "../services/api";
+import { eliminarObra, getArtistas, getCategorias, getObra } from "../services/api";
 
 function ObraDetalle() {
   const { id } = useParams();
+  const navegar = useNavigate();
   const [obra, setObra] = useState(null);
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(false);
@@ -25,13 +26,20 @@ function ObraDetalle() {
       .then((res) => setCategorias(res.data))
       .catch(() => setCategorias([]));
   }, []);
-  
+
   const actualizar = () => {
     getObra(id)
       .then((res) => {
         setObra(res.data);
         setEditando(false);
       })
+      .catch((e) => setError(e.mensajeUsuario));
+  };
+
+  const eliminar = () => {
+    if (!window.confirm("¿Eliminar esta obra?")) return;
+    eliminarObra(id)
+      .then(() => navegar("/"))
       .catch((e) => setError(e.mensajeUsuario));
   };
 
@@ -51,6 +59,9 @@ function ObraDetalle() {
       <p>Categoría: {obra.categoria?.nombre ?? "Sin categoría"}</p>
       <button className="btn-volver" onClick={() => setEditando(!editando)}>
         {editando ? "Cancelar" : "Editar obra"}
+      </button>
+      <button className="btn-volver margen" onClick={eliminar}>
+        Eliminar obra
       </button>
       {editando && (
         <ObraForm
