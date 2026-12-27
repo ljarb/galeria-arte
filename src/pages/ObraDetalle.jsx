@@ -23,6 +23,7 @@ function ObraDetalle() {
   );
   const [texto, setTexto] = useState("");
   const [errorComentario, setErrorComentario] = useState(null);
+  const [errores, setErrores] = useState({});
 
   useEffect(() => {
     getObra(id)
@@ -61,6 +62,7 @@ function ObraDetalle() {
   const handleComentarioSubmit = (e) => {
     e.preventDefault();
     setErrorComentario(null);
+    setErrores({});
 
     if (!autor.trim() || !texto.trim()) {
       setErrorComentario("Debes ingresar tu nombre y el comentario");
@@ -80,6 +82,7 @@ function ObraDetalle() {
         setErrorComentario(
           error.mensajeUsuario || "No se pudo guardar el comentario.",
         );
+        setErrores(error.campos);
       });
   };
 
@@ -146,13 +149,14 @@ function ObraDetalle() {
         <h3>Agregar comentario</h3>
 
         <label>
-          Nombre (opcional)
+          Nombre
           <input
             type="text"
             value={autor}
             onChange={(e) => setAutor(e.target.value)}
             placeholder="Tu nombre"
           />
+          {errores.autor && <span className="error">{errores.autor}</span>}
         </label>
 
         <label>
@@ -163,6 +167,7 @@ function ObraDetalle() {
             onChange={(e) => setTexto(e.target.value)}
             placeholder="Escribe tu comentario sobre esta obra..."
           />
+          {errores.texto && <span className="error">{errores.texto}</span>}
         </label>
 
         {errorComentario && <p className="error">{errorComentario}</p>}

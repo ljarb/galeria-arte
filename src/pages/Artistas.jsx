@@ -45,7 +45,8 @@ function Artistas() {
         setMostrarForm(false);
       })
       .catch((error) => {
-        setError(error.mensajeUsuario || "No se pudo guardar el artista");
+        if (error.response?.status === 400) setErroresForm(error.campos);
+        else setErroresForm({ general: error.mensajeUsuario });
       });
   };
 
