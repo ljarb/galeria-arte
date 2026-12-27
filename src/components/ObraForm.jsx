@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { crearObra } from "../services/api";
+import { crearObra, editarObra } from "../services/api";
 
 const vacia = { titulo: "", descripcion: "", artista: "", categoria: "" };
 
@@ -24,7 +24,6 @@ function ObraForm({ obra, artistas, categorias, alGuardar }) {
 
   const guardar = (e) => {
     e.preventDefault();
-    if (obra) return;
     const faltan = {};
     if (!datos.titulo.trim()) faltan.titulo = "Escribe un título.";
     if (!datos.artista) faltan.artista = "Elige un artista.";
@@ -42,12 +41,17 @@ function ObraForm({ obra, artistas, categorias, alGuardar }) {
     formulario.append("categoria", datos.categoria);
     if (imagen) formulario.append("imagen", imagen);
 
-    crearObra(formulario)
+    const peticion = obra
+      ? editarObra(obra.id, formulario)
+      : crearObra(formulario);
+    peticion
       .then(() => {
         setMensaje("Obra guardada.");
-        setDatos(vacia);
-        setImagen(null);
-        e.target.reset();
+        if (!obra) {
+          setDatos(vacia);
+          setImagen(null);
+          e.target.reset();
+        }
         alGuardar();
       })
       .catch((error) => {
